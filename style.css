@@ -90,7 +90,7 @@ button:disabled {
 }
 
 .progress-ring__circle {
-  transition: stroke-dashoffset 0.1s linear;
+  transition: stroke-dashoffset 1s linear;
   stroke-linecap: round;
 }
 
