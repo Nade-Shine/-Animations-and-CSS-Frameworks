@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style.css">
+  <title>Таймер обратного отсчёта</title>
+</head>
+
+<body>
+  <div id="app" class="timer-app">
+
+    <h1>Таймер обратного отсчёта</h1>
+
+    <div class="controls">
+      <label for="minutes">Время в минутах:</label>
+
+      <input
+        id="minutes"
+        type="number"
+        v-model.number="inputMinutes"
+        min="1"
+        max="99"
+        :disabled="isRunning"
+        @input="handleInput"
+      >
+
+      <button
+        @click="startTimer"
+        :disabled="isRunning"
+      >
+        Старт
+      </button>
+
+      <button
+        @click="resetTimer"
+        :disabled="!hasStarted"
+        class="reset-btn"
+      >
+        Сброс
+      </button>
+    </div>
+
+    <div class="timer-visual">
+
+      <svg class="progress-ring" width="200" height="200">
+        <circle
+          class="progress-ring__background"
+          stroke="#e6e6e6"
+          stroke-width="8"
+          fill="transparent"
+          r="85"
+          cx="100"
+          cy="100"
+        />
+
+        <circle
+          class="progress-ring__circle"
+          :class="{ 'is-finished': totalSeconds === 0 && hasStarted }"
+          stroke="#007aff"
+          stroke-width="8"
+          fill="transparent"
+          r="85"
+          cx="100"
+          cy="100"
+          :stroke-dasharray="circumference"
+          :stroke-dashoffset="strokeDashoffset"
+        />
+      </svg>
+
+      <div id="timerDisplay">
+        {{ formattedTime }}
+      </div>
+
+    </div>
+
+    <div class="timer-status">
+      <span v-if="isRunning" class="spinner"></span>
+      <span v-if="isRunning">Таймер работает...</span>
+      <span v-else-if="hasStarted && totalSeconds === 0">
+        Время вышло!
+      </span>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
